@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  shophealth-assistant:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GEMINI_API_KEY: ${GEMINI_API_KEY}
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    ports:
+      - "3000:80"   # host_port:container_port
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - shophealth-network
+
+networks:
+  shophealth-network:
+    driver: bridge

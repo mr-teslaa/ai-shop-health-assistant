@@ -1,5 +1,7 @@
 {
   "name": "ShopHealth Assistant",
   "description": "An intelligent assistant that scans product ingredient labels, analyzes them for health risks and allergens, and provides a clear, actionable health report.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [
+    "camera"
+  ]
 }
